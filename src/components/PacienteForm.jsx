@@ -34,6 +34,10 @@ class PacienteForm extends Component {
 
     alert(mensagem)
 
+    if (this.props.onCadastrar) {
+      this.props.onCadastrar({ nome, idade, cidade, sexo, atendimento })
+    }
+
     this.setState({
       nome: '',
       idade: '',

@@ -5,14 +5,16 @@
   flex-direction: column;
 }
 
+/* ── Cabeçalho ── */
+
 .cabecalho {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 24px 32px;
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  background: linear-gradient(135deg, #ef4444, #dc2626);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
 }
 
 .cabecalho-logo {
@@ -39,6 +41,8 @@
   font-size: 14px;
 }
 
+/* ── Layout principal ── */
+
 .conteudo {
   flex: 1;
   display: grid;
@@ -57,6 +61,8 @@
     padding: 20px;
   }
 }
+
+/* ── Card do formulário ── */
 
 .card {
   background: #ffffff;
@@ -77,6 +83,8 @@
   color: #475569;
   font-size: 14px;
 }
+
+/* ── Formulário ── */
 
 .formulario {
   display: flex;
@@ -123,9 +131,9 @@
 
 .campo input:focus,
 .campo select:focus {
-  border-color: #2563eb;
+  border-color: #dc2626;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
 }
 
 .botao {
@@ -133,26 +141,28 @@
   padding: 12px 18px;
   border-radius: 10px;
   border: none;
-  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  background: linear-gradient(135deg, #dc2626, #ef4444);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.1s, box-shadow 0.2s, opacity 0.15s;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transition: transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
 }
 
 .botao:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
 }
 
 .botao:active {
   transform: translateY(0);
 }
 
+/* ── Relógio ── */
+
 .relogio {
-  background: #0f172a;
+  background: #1c0a0a;
   color: #f8fafc;
   border-radius: 16px;
   padding: 24px;
@@ -161,7 +171,7 @@
   gap: 10px;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 8px 24px rgba(185, 28, 28, 0.2);
   height: fit-content;
 }
 
@@ -179,8 +189,8 @@
   font-family: 'Courier New', monospace;
   font-size: 42px;
   font-weight: 700;
-  color: #38bdf8;
-  text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+  color: #fca5a5;
+  text-shadow: 0 0 18px rgba(252, 165, 165, 0.5);
 }
 
 .relogio-separador {
@@ -189,7 +199,7 @@
 
 @keyframes piscar {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
+  50%       { opacity: 0.2; }
 }
 
 .relogio-data {
@@ -197,6 +207,133 @@
   opacity: 0.85;
   text-transform: capitalize;
 }
+
+/* ── Seção de pacientes cadastrados ── */
+
+.secao-pacientes {
+  padding: 0 32px 32px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 860px) {
+  .secao-pacientes {
+    padding: 0 20px 24px;
+  }
+}
+
+.secao-pacientes-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.secao-titulo {
+  margin: 0;
+  font-size: 20px;
+  color: #0f172a;
+}
+
+.secao-contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.grade-pacientes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* ── Card de paciente ── */
+
+.card-paciente {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #dc2626;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card-paciente:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.12);
+}
+
+.card-paciente-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-paciente-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.card-paciente-nome {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.card-paciente-cidade {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.card-paciente-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 12px;
+}
+
+.card-detalhe {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-detalhe-rotulo {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.card-detalhe-valor {
+  font-size: 13px;
+  color: #334155;
+  font-weight: 600;
+}
+
+/* ── Rodapé ── */
 
 .rodape {
   text-align: center;
